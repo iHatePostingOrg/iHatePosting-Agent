@@ -92,6 +92,11 @@ them all.
 \`mcp__ihateposting__deletePostTool\` deletes a post and cannot be undone: show the person
 the post and ask them to confirm first. A post that is already live stays live on the
 platform.
+
+## Analytics
+
+Analytics are not one of the posting steps above: for a question about figures, do not
+write or schedule anything.
 \`mcp__ihateposting__integrationAnalyticsTool\` and \`mcp__ihateposting__postAnalyticsTool\` read
 the analytics of a channel and of a published post for the last days (7 unless the
 person asks for more); an empty list means the platform has none or the channel has to

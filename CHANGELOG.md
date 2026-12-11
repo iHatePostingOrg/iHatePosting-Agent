@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Skill: the sign-in section says that the CLI's credentials belong to the machine or session it runs in, that a signed-in
+  MCP server or connector does not sign the CLI in, and what to tell the person when `auth:status` prints
+  `Not authenticated`. The Claude plugin's copy says it without naming the key variable.
+- DeepSeek skill: Analytics is its own section, apart from the posting steps.
+- README: a note under Authentication on where the sign-in details are kept.
+- Skill and README: removing all attachments is refused for "a scheduled post on a platform that requires media".
+
 ## [1.1.0] - 2026-11-24
 
 ### Added

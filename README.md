@@ -147,6 +147,8 @@ export IHATEPOSTING_API_URL=https://your-custom-api.com
 
 > **Note:** OAuth2 credentials take priority over the API key when both are present.
 
+> **Note:** both ways count only on the machine, or in the session, where the CLI runs. A new, cloud, sandboxed or scheduled session of an AI agent has neither unless they are set up there: for a scheduled or unattended run, set `IHATEPOSTING_API_KEY` in that task's environment. Being signed in to the iHatePosting MCP server or connector does not sign the CLI in. When `ihateposting auth:status` prints `Not authenticated`, the CLI found no saved sign-in and no `IHATEPOSTING_API_KEY` there; it does not mean your key or your connector has expired.
+
 ---
 
 ## Commands
@@ -288,7 +290,7 @@ ihateposting posts:attachments <post-id> -m "https://appmedia.ihateposting.com/a
 ihateposting posts:attachments <post-id> -m ""
 ```
 
-Replaces the attachments of the main post server-side. The list you pass **replaces** all the existing attachments, so pass the full list the post should have; `-m ""` removes them all. The content, settings and publish date stay as they are. Only **DRAFT/QUEUE** (unpublished) posts can be updated; published posts are rejected. Pass the **main post id**, not a comment id; the attachments of comments are not changed. Removing all the attachments is refused when it would leave the post invalid: a post with no text, or a scheduled post the platform's rules refuse.
+Replaces the attachments of the main post server-side. The list you pass **replaces** all the existing attachments, so pass the full list the post should have; `-m ""` removes them all. The content, settings and publish date stay as they are. Only **DRAFT/QUEUE** (unpublished) posts can be updated; published posts are rejected. Pass the **main post id**, not a comment id; the attachments of comments are not changed. Removing all the attachments is refused when it would leave the post invalid: a post with no text, or a scheduled post on a platform that requires media.
 
 **Update a post's provider-specific settings**
 ```bash

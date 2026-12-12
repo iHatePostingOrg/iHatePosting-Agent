@@ -691,6 +691,7 @@ The CLI interacts with these iHatePosting API endpoints:
 | `/public/v1/upload` | POST | Upload media |
 | `/public/v1/media` | GET | List uploaded media (optional `?page=`, `?search=`) |
 | `/public/v1/media/:id/status` | GET | Status of a media uploaded with `adjust` |
+| `/public/v1/media/:id` | DELETE | Delete a media file (no CLI command; call the API directly) |
 
 ---
 

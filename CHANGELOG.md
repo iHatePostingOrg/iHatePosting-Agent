@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- The hosted server's new tool `deleteMediaTool` ("Delete Media": deletes one file from the media library by its id, destructive, one file a call; the same soft delete as the Media page and `DELETE /public/v1/media/:id`, so a post that already uses the file keeps it) is named in the ChatGPT plugin's list of the server's tools (`KNOWN_TOOLS`), its review sheet (a note and a thirteenth positive case) and the DeepSeek Harness plugin's README, skill and test. It is not live until the app with it is deployed (ChatGPT also needs a Rescan in OpenAI's portal). There is no CLI command for it, and nothing was published.
+- `plugins/chatgpt-ihateposting/review-sheet.json`: a sheet for whoever submits the ChatGPT plugin (not in the ZIP, not in the npm package, nothing in it is uploaded): a note for each of the 19 tools of the hosted server (the three hints it states and a reason for each) and thirteen positive and three negative cases to run with the review account, reaching every tool a model can call. The first five positive cases and the three negative ones are those of `plugin.json`, word for word; `plugin.json` is unchanged. `test/review-sheet.test.mjs` keeps the sheet true.
+
 ### Changed
 
 - Skill: the sign-in section says that the CLI's credentials belong to the machine or session it runs in, that a signed-in

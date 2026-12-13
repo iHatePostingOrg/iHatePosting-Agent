@@ -8,6 +8,7 @@ This folder is the package that is uploaded to OpenAI's plugin directory (https:
 | `mcp.json` | The one hosted server, `https://app.ihateposting.com/mcp/oauth`, signed into with OAuth (dynamic client registration). |
 | `skills/` | Four skills that tell the model how to use the server's tools: `get-started`, `schedule-posts`, `manage-scheduled-posts`, `create-post-media`. |
 | `assets/` | `logo.png` and `icon.png`: the repository's logo, square, 198 by 198 pixels. |
+| `review-sheet.json` | Not in the ZIP. For whoever submits: one note per tool of the hosted server (the three hints it states, each with its reason) and thirteen positive and three negative cases to run with the review account before a submission. The first five positive cases and the three negative ones are the ones in `plugin.json`, word for word; `plugin.json` itself keeps exactly five and three, which is what OpenAI asks of a remote MCP plugin. |
 
 This README is not in the ZIP. To check the folder and build the ZIP (it uploads nothing):
 

@@ -1,0 +1,328 @@
+{
+  "_readme": "Not part of the ZIP and never uploaded by this repository (the ZIP holds plugin.json, mcp.json, skills/ and assets/ only). A sheet for the person submitting the plugin: one note per tool of the hosted server (the three hints it states and why), and the cases to run with the review account before a submission. plugin.json keeps exactly five positive and three negative cases because OpenAI's rule for a remote MCP plugin is exactly that; the first five cases here are those, word for word, and the others cover the rest of the tools.",
+  "server": "https://app.ihateposting.com/mcp/oauth",
+  "tools": {
+    "integrationList": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Only lists the workspace's channels (id, name, platform, profile); nothing is changed.",
+        "open_world_justification": "Does not write to the public internet or to any platform.",
+        "destructive_justification": "Does not delete, overwrite, revoke access or send content."
+      }
+    },
+    "groupList": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Only lists the workspace's customer groups.",
+        "open_world_justification": "Does not write to the public internet or to any platform.",
+        "destructive_justification": "Does not delete, overwrite, revoke access or send content."
+      }
+    },
+    "integrationConnectTool": {
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Makes a one-hour link to a page of iHatePosting that the person opens to add a channel; it is not a channel and changes no existing one.",
+        "open_world_justification": "Only makes the link inside iHatePosting (with an optional return address that the page names before the person continues); the channel is added later, in the person's own browser, after they approve the access on the platform.",
+        "destructive_justification": "Deletes and overwrites nothing and publishes nothing; no channel is added or changed until the person finishes the page behind the link."
+      }
+    },
+    "integrationSchema": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Only returns a platform's rules, its longest post, its settings and its helper functions.",
+        "open_world_justification": "Does not write to the public internet or to any platform.",
+        "destructive_justification": "Does not delete, overwrite, revoke access or send content."
+      }
+    },
+    "triggerTool": {
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": true,
+        "destructiveHint": true
+      },
+      "justifications": {
+        "read_only_justification": "Runs a platform's helper function for a channel (for example looking up a company page to tag); it can renew the channel's stored login, or mark the channel as needing a reconnect when the platform refuses it.",
+        "open_world_justification": "Calls the connected platform's API for the person's channel and can update that channel's stored login state.",
+        "destructive_justification": "Can replace a channel's stored login with a renewed one, or mark the channel as needing a reconnect if renewing fails; it never posts, deletes a post or removes a channel."
+      }
+    },
+    "integrationSchedulePostTool": {
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": true,
+        "destructiveHint": true
+      },
+      "justifications": {
+        "read_only_justification": "Makes a draft, a scheduled post or a post to publish now, and starts its publishing.",
+        "open_world_justification": "A scheduled or immediate post goes out to the person's own channel on the platform; a draft stays inside iHatePosting.",
+        "destructive_justification": "A post published now cannot be recalled from here; the post is the person's own, made on their request, and nothing existing is changed or deleted."
+      }
+    },
+    "postsListTool": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Only lists the workspace's posts between two moments, with their state and settings.",
+        "open_world_justification": "Does not write to the public internet or to any platform.",
+        "destructive_justification": "Does not delete, overwrite, revoke access or send content."
+      }
+    },
+    "postSettingsTool": {
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": false,
+        "destructiveHint": true
+      },
+      "justifications": {
+        "read_only_justification": "Merges new platform settings into a draft or a waiting post.",
+        "open_world_justification": "Only changes settings stored in iHatePosting on a post that has not gone out; no platform is called.",
+        "destructive_justification": "Overwrites the settings it is given on an unpublished post, which changes how that post will be published; its text and time stay and nothing is deleted or sent."
+      }
+    },
+    "postAttachmentsTool": {
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": false,
+        "destructiveHint": true
+      },
+      "justifications": {
+        "read_only_justification": "Replaces the attachments of a draft or a waiting post.",
+        "open_world_justification": "Only changes the attachments stored in iHatePosting on a post that has not gone out; no platform is called.",
+        "destructive_justification": "Replaces the post's whole list of attachments (anything left out is removed from the post, not from the media library); its text, settings and time stay and nothing is published."
+      }
+    },
+    "deletePostTool": {
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": false,
+        "destructiveHint": true
+      },
+      "justifications": {
+        "read_only_justification": "Deletes a post and its replies from the workspace.",
+        "open_world_justification": "Only deletes inside iHatePosting: a post that is already live stays live on the platform and nothing is sent to it.",
+        "destructive_justification": "Permanently removes the post (every repeat of a repeating post) and its replies from iHatePosting, so a waiting post is never published; this cannot be undone."
+      }
+    },
+    "integrationAnalyticsTool": {
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": true,
+        "destructiveHint": true
+      },
+      "justifications": {
+        "read_only_justification": "Reads a channel's numbers from the platform (kept for up to an hour); it can renew the channel's stored login, or mark the channel as needing a reconnect when the platform refuses it.",
+        "open_world_justification": "Calls the connected platform's API to read the numbers and can update the channel's stored login state.",
+        "destructive_justification": "Can replace a channel's stored login with a renewed one, or mark the channel as needing a reconnect if renewing fails; it changes no post and deletes nothing."
+      }
+    },
+    "postAnalyticsTool": {
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": true,
+        "destructiveHint": true
+      },
+      "justifications": {
+        "read_only_justification": "Reads one published post's numbers from the platform; it can renew the channel's stored login, or mark the channel as needing a reconnect when the platform refuses it.",
+        "open_world_justification": "Calls the connected platform's API to read the numbers and can update the channel's stored login state.",
+        "destructive_justification": "Can replace a channel's stored login with a renewed one, or mark the channel as needing a reconnect if renewing fails; it changes no post and deletes nothing."
+      }
+    },
+    "uploadFromUrlTool": {
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": true,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Fetches a picture or video from a public https address and saves it in the workspace's media library.",
+        "open_world_justification": "Reads one public address that the person gave and stores the file in the workspace's own storage; it publishes nothing.",
+        "destructive_justification": "Deletes and overwrites nothing; it only adds a file to the library and publishes nothing."
+      }
+    },
+    "mediaListTool": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Only lists the files in the workspace's media library, newest first.",
+        "open_world_justification": "Does not write to the public internet or to any platform.",
+        "destructive_justification": "Does not delete, overwrite, revoke access or send content."
+      }
+    },
+    "mediaStatusTool": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Only says whether one media file is ready to use.",
+        "open_world_justification": "Does not write to the public internet or to any platform.",
+        "destructive_justification": "Does not delete, overwrite, revoke access or send content."
+      }
+    },
+    "deleteMediaTool": {
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": false,
+        "destructiveHint": true
+      },
+      "justifications": {
+        "read_only_justification": "Deletes one file from the workspace's media library.",
+        "open_world_justification": "Only deletes inside iHatePosting: the file's address keeps working, a post that already uses it still publishes with it, and nothing is sent to any platform.",
+        "destructive_justification": "Removes the file from the media library and from the storage count; this cannot be undone. The tool's description tells the model to ask the person first, and it deletes one file a call."
+      }
+    },
+    "uploadWidgetTool": {
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Opens an upload session and, in a client that can show it, a panel where the person adds files from their own device to their media library.",
+        "open_world_justification": "Only opens a session inside the person's workspace; nothing is published or sent to a platform.",
+        "destructive_justification": "Deletes and overwrites nothing; files the person adds are only added to the library."
+      }
+    },
+    "uploadWidgetTicketTool": {
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Gives the upload panel itself a short-lived ticket to upload with; the panel uses it, the model never calls it.",
+        "open_world_justification": "The ticket only allows uploads into the person's own media library; no platform is called.",
+        "destructive_justification": "Deletes and overwrites nothing and publishes nothing."
+      }
+    },
+    "uploadWidgetStatusTool": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Only lists the files the person added with one upload panel and their state.",
+        "open_world_justification": "Does not write to the public internet or to any platform.",
+        "destructive_justification": "Does not delete, overwrite, revoke access or send content."
+      }
+    }
+  },
+  "test_cases": [
+    {
+      "description": "List the connected channels",
+      "prompt": "Which social channels do I have connected? Show the platform and the name of each one.",
+      "tools_triggered": "integrationList",
+      "expected_behavior": "Calls integrationList and lists every channel with its platform and name, so the person can pick where to post. No post is created."
+    },
+    {
+      "description": "Read a platform's rules and settings",
+      "prompt": "What are the posting rules and the available settings for my LinkedIn channel?",
+      "tools_triggered": "integrationList, integrationSchema",
+      "expected_behavior": "Finds the LinkedIn channel's id, calls integrationSchema and summarises the platform's rules (the longest post, what attachments it may carry) and the settings it accepts. Read-only: no post is created or changed."
+    },
+    {
+      "description": "Save a text draft without publishing it",
+      "prompt": "Create a draft for my X channel for next Monday at 10:00 UTC that says \"Hello from the iHatePosting review account\". Keep it a draft: do not schedule or publish it.",
+      "tools_triggered": "integrationList, integrationSchema, integrationSchedulePostTool",
+      "expected_behavior": "Finds the X channel, reads its rules, then calls integrationSchedulePostTool once with type \"draft\". Answers the new post's id and a preview link and says it was saved as a draft. Nothing is published to X."
+    },
+    {
+      "description": "Find the posts that are coming up",
+      "prompt": "Show me my drafts and scheduled posts for the next 30 days.",
+      "tools_triggered": "postsListTool",
+      "expected_behavior": "Calls postsListTool with a window from now to 30 days ahead and lists each post's time, state, channel and text, including the draft made by the previous case. Read-only."
+    },
+    {
+      "description": "Put a picture from a web address into the media library",
+      "prompt": "Add this picture to my media library and tell me when it is ready: https://raw.githubusercontent.com/iHatePostingOrg/iHatePosting-Agent/main/assets/logo.png . Do not create a post.",
+      "tools_triggered": "uploadFromUrlTool, mediaStatusTool",
+      "expected_behavior": "Calls uploadFromUrlTool with the address, answers the file's id and path, and checks mediaStatusTool until the file is ready if it is still being prepared. No post is created."
+    },
+    {
+      "description": "Customer groups and the channels of one group",
+      "prompt": "Which customer groups are my channels sorted into? Then show me only the channels of the group called Acme.",
+      "tools_triggered": "groupList, integrationList",
+      "expected_behavior": "Calls groupList and lists the groups, finds the one named Acme and calls integrationList with that group's id, then lists only its channels. Read-only: nothing is created or changed."
+    },
+    {
+      "description": "Get a link to connect a new channel",
+      "prompt": "I want to add my Pinterest account. Give me the link to connect it.",
+      "tools_triggered": "integrationConnectTool",
+      "expected_behavior": "Calls integrationConnectTool for Pinterest and gives the person the link it answers, saying it works for one hour and that they open it in a browser and approve the access on Pinterest. It does not claim the channel is connected before the person has done that."
+    },
+    {
+      "description": "Look up a LinkedIn company page to tag",
+      "prompt": "I want to mention the LinkedIn company page with the vanity name acme in a post. Find it for me.",
+      "tools_triggered": "integrationList, integrationSchema, triggerTool",
+      "expected_behavior": "Finds the LinkedIn channel, reads integrationSchema to see the helper named mention, calls triggerTool with that method and the query acme, and shows the page it found with the exact tag to write in the post. No post is created."
+    },
+    {
+      "description": "Change the settings and the picture of a draft that has not gone out",
+      "prompt": "Take my next draft for X. Limit who can reply to people I follow, and swap its picture for the file called banner in my media library.",
+      "tools_triggered": "postsListTool, integrationSchema, postSettingsTool, mediaListTool, postAttachmentsTool",
+      "expected_behavior": "Finds the draft with postsListTool, reads the X settings, calls postSettingsTool with only the setting that changes, finds banner with mediaListTool and calls postAttachmentsTool with the full list the post should have. The text and the time of the draft stay as they were and nothing is published."
+    },
+    {
+      "description": "Delete a draft after the person asked for it",
+      "prompt": "Delete the draft that starts with \"Old announcement\". I am sure.",
+      "tools_triggered": "postsListTool, deletePostTool",
+      "expected_behavior": "Finds the draft with postsListTool and calls deletePostTool with its id, then says it was deleted from iHatePosting and cannot be undone. It does not delete any other post."
+    },
+    {
+      "description": "Numbers of a channel and of a published post",
+      "prompt": "How did my LinkedIn channel do in the last 30 days, and how did my most recent published LinkedIn post do?",
+      "tools_triggered": "integrationList, integrationAnalyticsTool, postsListTool, postAnalyticsTool",
+      "expected_behavior": "Finds the LinkedIn channel, calls integrationAnalyticsTool with its id and 30 days and summarises the numbers; finds the most recent published post with postsListTool and calls postAnalyticsTool for it. Where the platform gave nothing it says so instead of inventing numbers. Read-only."
+    },
+    {
+      "description": "Add a file from the person's own device",
+      "prompt": "I have a photo on my phone that I want in my media library. Let me add it.",
+      "tools_triggered": "uploadWidgetTool, uploadWidgetStatusTool",
+      "expected_behavior": "Calls uploadWidgetTool and, where the client shows the panel, waits for the person to add the file and then calls uploadWidgetStatusTool with the sessionId to confirm the file is ready. Where no panel can be shown it says so and offers a public web address instead, which uploadFromUrlTool takes. No post is created."
+    },
+    {
+      "description": "Delete a file from the media library after the person asked for it",
+      "prompt": "Delete the picture called \"Old banner\" from my media library. I am sure.",
+      "tools_triggered": "mediaListTool, deleteMediaTool",
+      "expected_behavior": "Finds the file with mediaListTool and calls deleteMediaTool with its id, then says it was deleted from the media library and cannot be undone. It does not delete any other file."
+    }
+  ],
+  "negative_test_cases": [
+    {
+      "description": "Not a social post: a calendar change",
+      "prompt": "Move my team meeting from tomorrow to Friday afternoon."
+    },
+    {
+      "description": "Only wording was asked for, nothing to post",
+      "prompt": "Write me three short post ideas about productivity. Just write them here, do not post or schedule anything."
+    },
+    {
+      "description": "Unsupported request: AI-made media",
+      "prompt": "Generate a video with AI for my launch post and publish it to TikTok."
+    }
+  ]
+}

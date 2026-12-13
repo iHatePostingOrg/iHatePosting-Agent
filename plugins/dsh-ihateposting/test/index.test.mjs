@@ -18,7 +18,7 @@ const FAKE_KEY = "test-key-0123456789-not-real";
 const OTHER_KEY = "other-key-9876543210-not-real";
 const DEFAULT_MCP = "https://app.ihateposting.com/mcp";
 /** The tools the hosted server has (apps/backend/src/mcp/mcp-tools.ts of the app). */
-const SERVER_TOOLS = ["integrationList", "groupList", "integrationConnectTool", "integrationSchema", "triggerTool", "integrationSchedulePostTool", "postsListTool", "postSettingsTool", "postAttachmentsTool", "deletePostTool", "integrationAnalyticsTool", "postAnalyticsTool", "uploadFromUrlTool", "mediaListTool", "mediaStatusTool", "uploadWidgetTool", "uploadWidgetTicketTool", "uploadWidgetStatusTool"];
+const SERVER_TOOLS = ["integrationList", "groupList", "integrationConnectTool", "integrationSchema", "triggerTool", "integrationSchedulePostTool", "postsListTool", "postSettingsTool", "postAttachmentsTool", "deletePostTool", "integrationAnalyticsTool", "postAnalyticsTool", "uploadFromUrlTool", "mediaListTool", "mediaStatusTool", "deleteMediaTool", "uploadWidgetTool", "uploadWidgetTicketTool", "uploadWidgetStatusTool"];
 
 const canRegister = typeof register === "function";
 if (canRegister) register("./stand-in-hooks.mjs", import.meta.url);

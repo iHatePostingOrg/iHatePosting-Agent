@@ -92,6 +92,10 @@ them all.
 \`mcp__ihateposting__deletePostTool\` deletes a post and cannot be undone: show the person
 the post and ask them to confirm first. A post that is already live stays live on the
 platform.
+\`mcp__ihateposting__deleteMediaTool\` deletes one file from the media library, by the id
+\`mcp__ihateposting__mediaListTool\` gave, and cannot be undone: show the person the file
+and ask them to confirm first, and call it once for each file. A post that already uses
+the file keeps it.
 
 ## Analytics
 

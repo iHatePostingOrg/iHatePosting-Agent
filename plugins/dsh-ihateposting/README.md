@@ -62,6 +62,7 @@ The model sees the iHatePosting MCP tools under the `mcp__ihateposting__` namesp
 | `mcp__ihateposting__deletePostTool` | Delete a post |
 | `mcp__ihateposting__integrationAnalyticsTool` / `postAnalyticsTool` | The analytics of a channel, and of a published post, for the last days |
 | `mcp__ihateposting__uploadFromUrlTool` / `mediaListTool` / `mediaStatusTool` | Put a picture or video into the media library from a public web address, find a file that is already there, check that it is ready |
+| `mcp__ihateposting__deleteMediaTool` | Delete one file from the media library (the file leaves the library and stops counting against storage; a post that already uses it keeps it) |
 | `mcp__ihateposting__uploadWidgetTool` / `uploadWidgetStatusTool` | An upload panel for files on the person's own computer (only in a client that shows panels), and the list of what was added |
 
 The tool list comes from the server at connect time, so new iHatePosting tools appear without a

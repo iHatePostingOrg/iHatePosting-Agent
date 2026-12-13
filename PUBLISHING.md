@@ -134,6 +134,16 @@ If something is wrong after step 4: a published version cannot be changed or pub
 - **Still open, the owner's**: pressing "Check for new commits" on the Claude plugin portal (what the reviewer does with a new version is unknown), and the ChatGPT pack, which needs a new submission only when the owner decides on one.
 - **Unverified**: the new command and the link tool against a real platform (every test used fakes), and how any directory's reviewer treats the added tools.
 
+## Publishing 1.1.1: the Delete Media tool, the sign-in note and the review sheet (2026-12-13)
+
+**Status (2026-12-13, written by the coordinating session, never run by the owner yet).** The version is 1.1.1 everywhere in commit `29a5fec` (the package, the CHANGELOG, every plugin manifest, the DeepSeek package); the ChatGPT pack keeps its own version. Nothing in the app needs to be deployed first: the CLI and the DeepSeek skill work with the server as it is, and the Delete Media tool they name is on the server from the deploy that follows `8483681e`.
+
+- **ClawHub skill 1.0.4** (submitted 2026-12-13 with the owner's stored ClawHub sign-in, the CLI v0.26.0; "pending security scans before it becomes public"): made in a new folder kept outside the repositories from `skills/ihateposting/SKILL.md` with the same one changed `metadata` line as 1.0.1 to 1.0.3 (the 1.0.3 line is kept byte for byte). Compared with 1.0.3 only the new sign-in paragraphs and the removed-attachments comment differ.
+- **ClawHub bundle 0.1.6** (`ihateposting-agent`, submitted the same way and also pending): the 0.1.5 folder with the Claude plugin's current skill text and the one added key line, the version 0.1.6 in `package.json` and the manifest; the README is the 0.1.5 file (the plugin's README did not change).
+- **Not yet done, the owner's (npm needs his sign-in and one-time code; `npm whoami` answered 401 on the computer these were prepared on).** From the repository root in a terminal where `npm whoami` names his account (PowerShell: `npm.cmd`): `npm publish --access public --tag next`, then `npm dist-tag add ihateposting@1.1.1 latest`; then `cd plugins\dsh-ihateposting` and `npm publish --access public`. The dry runs listed 16 files (63.0 kB) for `ihateposting` and 6 files for `dsh-ihateposting`. Afterwards `npm view ihateposting version dist-tags` should answer 1.1.1 with `latest` and `next` at 1.1.1 (`npm view dsh-ihateposting version` may answer 1.1.0 for a few minutes, as it did for 1.1.0).
+- **Tests before the commit:** every test file except the long planted-faults file, 299 tests, 298 pass; the one that failed once (the ZIP limits, which writes a file over 100 MiB) passed on its own rerun, the computer's C: drive being full at the time; the three "has another version" faults start from 1.1.1 and are still seen.
+- **Unverified:** the ClawHub scan results and the pages' own text after they go public; the npm steps (not run).
+
 ## Publishing with a Different Package Name
 
 If you want to publish as a different npm package name (e.g., "your-other-name"), for example because "ihateposting" were taken:

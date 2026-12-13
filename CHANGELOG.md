@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.1.1] - 2026-12-13
+
 ### Added
 
 - The hosted server's new tool `deleteMediaTool` ("Delete Media": deletes one file from the media library by its id, destructive, one file a call; the same soft delete as the Media page and `DELETE /public/v1/media/:id`, so a post that already uses the file keeps it) is named in the ChatGPT plugin's list of the server's tools (`KNOWN_TOOLS`), its review sheet (a note and a thirteenth positive case) and the DeepSeek Harness plugin's README, skill and test. It is not live until the app with it is deployed (ChatGPT also needs a Rescan in OpenAI's portal). There is no CLI command for it, and nothing was published.

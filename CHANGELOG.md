@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.1.2] - 2026-12-16
+
+### Changed
+
+- The skill (all three copies, the Claude plugin's too) explains the new `reconnectSuggested` field on each channel of `integrations:list`: `true` when the channel works but a reconnect would add features released after it was connected; it is a tip, not an error, so posting goes on and the person is told. No CLI change: the command prints the server's answer as it is. The server sends the field from the app deploy that carries it (the public API's channel list and the MCP tool `integrationList`).
+
 ## [1.1.1] - 2026-12-13
 
 ### Added

@@ -144,6 +144,17 @@ If something is wrong after step 4: a published version cannot be changed or pub
 - **Tests before the commit:** every test file except the long planted-faults file, 299 tests, 298 pass; the one that failed once (the ZIP limits, which writes a file over 100 MiB) passed on its own rerun, the computer's C: drive being full at the time; the three "has another version" faults start from 1.1.1 and are still seen.
 - **Unverified:** the pages' own text at ClawHub and npm after they went public; the bundle's scan result (the CLI showed it as the latest version).
 
+## Publishing 1.1.2: the `reconnectSuggested` note in the skill (2026-12-16)
+
+**Status (2026-12-16): PREPARED and pushed to `main`, nothing published.** The reference program's maintainers documented the same channel field the same way (one paragraph in the skill, a CHANGELOG line, a patch version in every manifest, no CLI change); this is ours, in our own words. The paragraph sits after the Integration Discovery block of all three skill copies (`SKILL.md`, `skills/ihateposting/SKILL.md` and the Claude plugin's copy, which the tests keep alike). The version is 1.1.2 in the package, the CHANGELOG and every manifest listed in commit `29a5fec` (the ChatGPT pack keeps its own version). The CLI itself did not change: `integrations:list` prints the server's answer as it is, so the field shows as soon as the server sends it.
+
+**Order matters once: the app deploy that carries the field comes first** (the public API's channel list and the MCP tool `integrationList` send `reconnectSuggested` only from that deploy). A skill that mentions a field the live server does not send yet is harmless but untrue for a while, so publish after the deploy. The owner's steps, the same as for 1.1.1 above:
+
+- **npm:** `ihateposting@1.1.2` with `npm publish --access public --tag next`, then `npm dist-tag add ihateposting@1.1.2 latest`; `dsh-ihateposting@1.1.2` from `plugins/dsh-ihateposting` with `npm publish --access public` (its version moves with the program's; its code did not change).
+- **Claude plugin directory:** press "Check for new commits" on the plugin's page once the commit is on the repository's `main`; a new version is a new review there.
+- **ClawHub:** the next version of the skill and of the bundle, made as for 1.0.4 and 0.1.6 (the Claude plugin's current skill text).
+- **Not changed:** the ChatGPT pack (the tool's own description and schema, served by the server, already carry the field), the DeepSeek skill's list of what an entry holds (`plugins/dsh-ihateposting/lib/skill.js`, line 19; the reference program has no such file, so left as it is unless the owner wants it).
+
 ## Publishing with a Different Package Name
 
 If you want to publish as a different npm package name (e.g., "your-other-name"), for example because "ihateposting" were taken:

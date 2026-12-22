@@ -157,6 +157,16 @@ If something is wrong after step 4: a published version cannot be changed or pub
 - **Live check (2026-12-16, about 20:02 IST, plain reads by the coordinator chat after the owner said all steps were done): everything is live.** npm: `ihateposting@1.1.2` (`latest` and `next` both 1.1.2, shasum `7b373525…` the same as the dry run's, 16 files, the field named in 3 of them) and `dsh-ihateposting@1.1.2` (`latest` 1.1.2, shasum `6875a0d0…` the same as the dry run's, 6 files), both modified 14:15 UTC. Claude directory: the plugin's portal page shows "Live now v1.1.2 · published 2 minutes ago" (`f2b9c58`); the portal says updates can take up to an hour to show in the public directory. ClawHub: skill 1.0.5 latest and CLEAN, bundle 0.1.7 listed. **Unverified:** the public directory page's text, ClawHub's page text, and the bundle's scan result.
 - **Not changed:** the ChatGPT pack (the tool's own description and schema, served by the server, already carry the field), the DeepSeek skill's list of what an entry holds (`plugins/dsh-ihateposting/lib/skill.js`, line 19; the reference program has no such file, so left as it is unless the owner wants it).
 
+## Publishing 1.1.3: `posts:list --includeAttachments` (2026-12-23)
+
+**Status (2026-12-23): PREPARED and pushed to `main`, nothing published.** The CLI has one new option: `posts:list --includeAttachments` asks the server for each post's files too. The three skill copies and the README say it; the version is 1.1.3 in the package, the CHANGELOG and every manifest (the ChatGPT pack keeps its own version).
+
+**Order matters: the app deploy comes first.** The server in production today does not know the option and sends no `attachments`; publish only after the deploy that does. The owner's steps, the same as for 1.1.2 above:
+
+- **npm:** `ihateposting@1.1.3` with `npm publish --access public --tag next`, then `npm dist-tag add ihateposting@1.1.3 latest`; `dsh-ihateposting@1.1.3` from `plugins/dsh-ihateposting` with `npm publish --access public` (its version moves with the program's; its code did not change).
+- **Claude plugin directory:** press "Check for new commits" on the plugin's page once the commit is on the repository's `main`; a new version is a new review there.
+- **ClawHub:** the next version of the skill and of the bundle, made as for 1.0.5 and 0.1.7 (the Claude plugin's current skill text).
+
 ## Publishing with a Different Package Name
 
 If you want to publish as a different npm package name (e.g., "your-other-name"), for example because "ihateposting" were taken:

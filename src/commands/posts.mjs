@@ -172,6 +172,11 @@ export async function listPosts(args) {
     filters.customer = args.customer;
   }
 
+  // Each post's files are sent only when asked for.
+  if (args.includeAttachments) {
+    filters.includeAttachments = true;
+  }
+
   try {
     const result = await api.listPosts(filters);
     console.log("📋 Posts:");

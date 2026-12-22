@@ -117,9 +117,14 @@ yargs(hideBin(process.argv))
           describe: "Customer ID (optional)",
           type: "string",
         })
+        .option("includeAttachments", {
+          describe: "Include each post's attachments (the files' addresses) in the output",
+          type: "boolean",
+        })
         .example("$0 posts:list", "List all posts (last 30 days to next 30 days)")
         .example('$0 posts:list --startDate "2024-01-01T00:00:00Z" --endDate "2024-12-31T23:59:59Z"', "List posts for a specific date range")
-        .example('$0 posts:list --customer "customer-id"', "List posts for a specific customer");
+        .example('$0 posts:list --customer "customer-id"', "List posts for a specific customer")
+        .example("$0 posts:list --includeAttachments", "List posts with their attachments (to use the same files on another channel)");
     },
     listPosts,
   )

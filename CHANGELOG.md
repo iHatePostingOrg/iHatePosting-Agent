@@ -7,13 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-### Changed
-
-- Docs: LinkedIn's `url` setting (a link preview card for a post without media) is now listed (`PROVIDER_SETTINGS.md`, `PROVIDER_SETTINGS_SUMMARY.md`, `INTEGRATION_SETTINGS_DISCOVERY.md`), and the Facebook and LinkedIn `url` notes cover the workspace's "Automatic link preview cards" switch (Settings > Profile, off by default): when on, a post without media and without `url` gets the first link of its content as the card, and `"url": ""` means no card. Live since 2026-12-22. No CLI change.
+## [1.1.3] - 2026-12-23
 
 ### Added
 
+- `posts:list --includeAttachments`: each post also lists its files under `attachments` (id and address, alt text and a video's cover when it has them), so the same files can be posted on another channel without uploading them again. It needs the server update that sends them: publish this version after that deploy.
 - The hosted server's new tool `postDateTool` ("Update Post Date": moves a draft or a waiting post that has not gone out to a new future date, with an optional time zone; only the date changes; destructive, one post a call; live since 2026-12-22) is named in the ChatGPT plugin's list of the server's tools (`KNOWN_TOOLS` in `scripts/chatgpt-plugin-zip.mjs`) and in `plugins/chatgpt-ihateposting/review-sheet.json`: a note with the three hints and a reason for each, and a fourteenth positive case (the sheet now holds 20 notes). Nothing in the ZIP, the npm package or any plugin manifest changed, so no version moves.
+
+### Changed
+
+- Docs: LinkedIn's `url` setting (a link preview card for a post without media) is now listed (`PROVIDER_SETTINGS.md`, `PROVIDER_SETTINGS_SUMMARY.md`, `INTEGRATION_SETTINGS_DISCOVERY.md`), and the Facebook and LinkedIn `url` notes cover the workspace's "Automatic link preview cards" switch (Settings > Profile, off by default): when on, a post without media and without `url` gets the first link of its content as the card, and `"url": ""` means no card. Live since 2026-12-22. No CLI change.
 
 ## [1.1.2] - 2026-12-16
 

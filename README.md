@@ -266,9 +266,10 @@ ihateposting posts:create --json post.json
 ihateposting posts:list
 ihateposting posts:list --startDate "2024-01-01T00:00:00Z" --endDate "2024-12-31T23:59:59Z"
 ihateposting posts:list --customer "customer-id"
+ihateposting posts:list --includeAttachments
 ```
 
-Defaults to last 30 days to next 30 days if dates not specified. Each returned post includes its current `settings` (returned as a JSON string — `JSON.parse` it). The intended workflow is `posts:list` (read current settings) → `posts:settings` (patch them).
+Defaults to last 30 days to next 30 days if dates not specified. With `--includeAttachments` each post also lists its files under `attachments`; give their `path` values to `posts:create -m` to post the same files on another channel without uploading them again. Each returned post includes its current `settings` (returned as a JSON string — `JSON.parse` it). The intended workflow is `posts:list` (read current settings) → `posts:settings` (patch them).
 
 **Delete post**
 ```bash

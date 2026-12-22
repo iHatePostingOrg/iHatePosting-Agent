@@ -33,10 +33,9 @@ describe("the skill's note on reconnectSuggested", () => {
     for (const other of rest) assert.equal(other, first);
   });
 
-  it("is in the CHANGELOG under the package's own version, and that version is the program's", () => {
-    const version = JSON.parse(read("package.json")).version;
+  it("is in the CHANGELOG under the version that added it (1.1.2)", () => {
     const changelog = read("CHANGELOG.md");
-    const entry = changelog.split(`## [${version}]`)[1]?.split("\n## [")[0] ?? "";
+    const entry = changelog.split("## [1.1.2]")[1]?.split("\n## [")[0] ?? "";
     assert.match(entry, /`reconnectSuggested` field on each channel of `integrations:list`/);
     assert.match(entry, /No CLI change/);
   });

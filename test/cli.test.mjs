@@ -138,6 +138,28 @@ describe("every command asks the API what it says and prints the header line and
     assert.deepEqual(last().query, { startDate: "2026-01-01", endDate: "2026-02-01", customer: "cu1" });
   });
 
+  it("asks for each post's files only with --includeAttachments, and prints what the server answers", async () => {
+    const files = [{ id: "m1", path: "https://media.example/clip.mp4", alt: "A clip", thumbnail: "https://media.example/clip.jpg" }, { id: "m2", path: "https://media.example/a picture ü.png" }];
+    answering({ posts: [{ id: "p1", attachments: files }, { id: "p2", attachments: [] }] });
+    const dates = ["--startDate", "2026-01-01", "--endDate", "2026-02-01"];
+    const asked = await run(["posts:list", "--includeAttachments", ...dates], { env: env() });
+    assert.deepEqual(last().query, { startDate: "2026-01-01", endDate: "2026-02-01", includeAttachments: "true" });
+    assert.equal(lines(asked.stdout)[0], "📋 Posts:");
+    assert.deepEqual(JSON.parse(asked.stdout.slice(asked.stdout.indexOf("{"))).posts[0].attachments, files);
+    // the other spellings the program takes, and every way of not asking
+    await run(["posts:list", "--include-attachments", ...dates], { env: env() });
+    assert.equal(last().query.includeAttachments, "true");
+    for (const off of [[], ["--includeAttachments=false"], ["--no-includeAttachments"]]) {
+      await run(["posts:list", ...off, ...dates], { env: env() });
+      assert.deepEqual(last().query, { startDate: "2026-01-01", endDate: "2026-02-01" }, off.join(" ") || "no flag");
+    }
+    // a second word after the flag is not taken as its value, and nothing odd reaches the address
+    await run(["posts:list", "--includeAttachments", "yes&page=3", ...dates], { env: env() });
+    assert.deepEqual(last().query, { startDate: "2026-01-01", endDate: "2026-02-01", includeAttachments: "true" });
+    const help = await run(["posts:list", "--help"], {});
+    assert.match(help.stdout, /--includeAttachments\s+Include each post's attachments/);
+  });
+
   it("deletes a post (a header and no JSON), changes its status, its settings and its release id, each with its own header", async () => {
     answering({ ok: true });
     const deleted = await run(["posts:delete", "p-1"], { env: env() });

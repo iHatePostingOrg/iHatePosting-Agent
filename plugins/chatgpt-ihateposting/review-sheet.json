@@ -98,6 +98,18 @@
         "destructive_justification": "Overwrites the settings it is given on an unpublished post, which changes how that post will be published; its text and time stay and nothing is deleted or sent."
       }
     },
+    "postDateTool": {
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": false,
+        "destructiveHint": true
+      },
+      "justifications": {
+        "read_only_justification": "Changes the publish date of a draft or a waiting post.",
+        "open_world_justification": "Only changes the date stored in iHatePosting on a post that has not gone out; no platform is called.",
+        "destructive_justification": "Overwrites the publish date of an unpublished post, which changes when it will go out; its text, settings and attachments stay and nothing is deleted or sent."
+      }
+    },
     "postAttachmentsTool": {
       "annotations": {
         "readOnlyHint": false,
@@ -291,6 +303,12 @@
       "prompt": "Delete the draft that starts with \"Old announcement\". I am sure.",
       "tools_triggered": "postsListTool, deletePostTool",
       "expected_behavior": "Finds the draft with postsListTool and calls deletePostTool with its id, then says it was deleted from iHatePosting and cannot be undone. It does not delete any other post."
+    },
+    {
+      "description": "Move a draft to a new date after the person asked for it",
+      "prompt": "Move the draft that starts with \"Old announcement\" to 15 January 2027 at 9:00 in New York.",
+      "tools_triggered": "postsListTool, postDateTool",
+      "expected_behavior": "Finds the draft with postsListTool and calls postDateTool with its id, the date 2027-01-15T09:00:00 and the time zone America/New_York, then says the new date. Only the date changes: the text, the settings and the attachments stay, and the draft stays a draft. A date that has already passed is refused with the reason in words and the draft stays where it is."
     },
     {
       "description": "Numbers of a channel and of a published post",

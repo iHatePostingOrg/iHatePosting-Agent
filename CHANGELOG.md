@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- The hosted server's new tool `postDateTool` ("Update Post Date": moves a draft or a waiting post that has not gone out to a new future date, with an optional time zone; only the date changes; destructive, one post a call; live since 2026-12-22) is named in the ChatGPT plugin's list of the server's tools (`KNOWN_TOOLS` in `scripts/chatgpt-plugin-zip.mjs`) and in `plugins/chatgpt-ihateposting/review-sheet.json`: a note with the three hints and a reason for each, and a fourteenth positive case (the sheet now holds 20 notes). Nothing in the ZIP, the npm package or any plugin manifest changed, so no version moves.
+
 ## [1.1.2] - 2026-12-16
 
 ### Changed

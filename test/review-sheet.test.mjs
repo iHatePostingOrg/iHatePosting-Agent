@@ -19,7 +19,7 @@ const toolsOf = (c) => String(c.tools_triggered ?? "").split(",").map((t) => t.t
 describe("the notes, one for each tool of the hosted server", () => {
   it("name every tool of the server and no other", () => {
     assert.deepEqual(Object.keys(sheet.tools).sort(), [...KNOWN_TOOLS].sort());
-    assert.equal(KNOWN_TOOLS.length, 19);
+    assert.equal(KNOWN_TOOLS.length, 20);
   });
 
   it("state the three hints as true or false, each with a reason of its own in words", () => {
@@ -71,8 +71,8 @@ describe("the notes, one for each tool of the hosted server", () => {
 });
 
 describe("the cases", () => {
-  it("are thirteen positive and three negative; the first five positive and the three negative are plugin.json's, word for word", () => {
-    assert.equal(sheet.test_cases.length, 13);
+  it("are fourteen positive and three negative; the first five positive and the three negative are plugin.json's, word for word", () => {
+    assert.equal(sheet.test_cases.length, 14);
     assert.equal(sheet.negative_test_cases.length, 3);
     assert.deepEqual(sheet.test_cases.slice(0, 5), submitted.positive);
     assert.deepEqual(sheet.negative_test_cases, submitted.negative);
@@ -85,7 +85,7 @@ describe("the cases", () => {
       assert.ok(!PANEL_ONLY.some((tool) => toolsOf(c).includes(tool)), `positive ${i + 1} names a tool only the panel calls`);
     }
     for (const [i, c] of sheet.negative_test_cases.entries()) for (const key of ["description", "prompt"]) assert.ok(typeof c[key] === "string" && c[key].trim(), `negative ${i + 1} lacks ${key}`);
-    assert.equal(new Set(sheet.test_cases.map((c) => c.prompt)).size, 13, "two cases share a prompt");
+    assert.equal(new Set(sheet.test_cases.map((c) => c.prompt)).size, 14, "two cases share a prompt");
   });
 
   it("reach every tool a model can call (all but the panel's own ticket tool) in at least one positive case", () => {

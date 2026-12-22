@@ -12,7 +12,7 @@ The CLI now supports **platform-specific settings** for all 15 platforms!
 |----------|------|--------------|
 | **YouTube** | `youtube` | title, type (public/private/unlisted), tags, thumbnail, selfDeclaredMadeForKids |
 | **X (Twitter)** | `x` | who_can_reply_post, community, post_type (post/article), article_title, article_status, article_cover, made_with_ai, paid_partnership |
-| **LinkedIn** | `linkedin` or `linkedin-page` | post_as_images_carousel, carousel_name |
+| **LinkedIn** | `linkedin` or `linkedin-page` | post_as_images_carousel, carousel_name, url |
 | **Instagram** | `instagram` | post_type (post/story), collaborators, graduation_strategy, is_trial_reel |
 | **TikTok** | `tiktok` | content_posting_method (use DIRECT_POST), title, privacy_level, comment, brand_content_toggle, brand_organic_toggle, duet/stitch/video_made_with_ai (video only), autoAddMusic (photo only) |
 | **Facebook** | `facebook` | post_type (post/story), url, title, text_format_preset_id (all optional) |
@@ -229,8 +229,8 @@ One page of tables for the details in [PROVIDER_SETTINGS.md](PROVIDER_SETTINGS.m
 | Facebook | `facebook` | none | `post_type`, `url`, `title`, `text_format_preset_id` | none | `post_type` is `post` or `story`; a story needs an attachment |
 | Telegram | `telegram` | none | none | none | |
 | X | `x` | none | `who_can_reply_post`, `community`, `post_type`, `article_title`, `article_status`, `article_cover`, `made_with_ai`, `paid_partnership` | none | `post_type` `article` makes a long-form article, which then also needs `article_title` and `article_status` |
-| LinkedIn | `linkedin` | none | `post_as_images_carousel`, `carousel_name` | `mention` (needs `{"query": ...}`) | A carousel needs at least two pictures and nothing else |
-| LinkedIn Page | `linkedin-page` | none | `post_as_images_carousel`, `carousel_name` | `mention` (needs `{"query": ...}`) | Same keys as LinkedIn |
+| LinkedIn | `linkedin` | none | `post_as_images_carousel`, `carousel_name`, `url` | `mention` (needs `{"query": ...}`) | A carousel needs at least two pictures and nothing else |
+| LinkedIn Page | `linkedin-page` | none | `post_as_images_carousel`, `carousel_name`, `url` | `mention` (needs `{"query": ...}`) | Same keys as LinkedIn |
 | Tumblr | `tumblr` | none | `title`, `link`, `sourceUrl`, `tags` | none | `tags` is one string |
 | Discord | `discord` | `channel` | none | `channels` | `channel` is the id of a Discord channel |
 | Pinterest | `pinterest` | `board` | `title`, `link`, `dominant_color` | `boards` | `board` is the numeric id (digits only), not the name; at least one picture is needed |

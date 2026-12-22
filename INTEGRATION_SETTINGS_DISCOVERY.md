@@ -180,7 +180,7 @@ ihateposting integrations:settings linkedin-jkl012
 
 Returns:
 - Max length: 3,000 characters
-- Optional settings: post_as_images_carousel, carousel_name
+- Optional settings: post_as_images_carousel, carousel_name, url
 
 ### TikTok
 

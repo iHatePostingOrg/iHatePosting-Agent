@@ -113,6 +113,7 @@ ihateposting posts:create \
 **Settings:**
 - `post_as_images_carousel` (boolean): Post as image carousel (needs at least two pictures, and nothing but pictures)
 - `carousel_name` (optional): Carousel name if posting as carousel
+- `url` (optional): `http(s)` link to attach as a preview card (image, title, description from the page). Only for posts without media; a link only in the content shows as plain text with no card, unless the workspace turned on automatic link preview cards (Settings > Profile, off by default): then a post without `url` gets the first link of its content as the card, and `"url": ""` means no card
 
 A LinkedIn Page is a channel of its own (`linkedin-page`) and takes the same settings.
 
@@ -218,7 +219,7 @@ A body file for it is in [examples/tiktok-video.json](examples/tiktok-video.json
 
 **Settings** (all optional):
 - `post_type`: `"post"` or `"story"` — a story needs at least one picture or video, and each attachment becomes a story of its own
-- `url`: A link to show as a preview card. It works for text-only posts; a link written inside the text alone is not turned into a card
+- `url`: A link to show as a preview card. It works for text-only posts; a link written inside the text alone is not turned into a card, unless the workspace turned on automatic link preview cards (Settings > Profile, off by default): then a post without `url` gets the first link of its content as the card, and `"url": ""` means no card
 - `title`: The title of a video post (not for stories)
 - `text_format_preset_id`: An identifier of a text format preset; the schema gives no further rules
 

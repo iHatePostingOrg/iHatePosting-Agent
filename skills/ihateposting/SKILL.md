@@ -1,6 +1,6 @@
 ---
 name: ihateposting
-description: iHatePosting is a tool to schedule social media and chat posts to 15 channels X, LinkedIn, Instagram, Facebook Page, Threads, YouTube, Google Business, TikTok, Pinterest, Discord, Slack, Mastodon, Bluesky, Telegram, Tumblr. Use this skill to find a workspace's channels, read each channel's rules, upload media, create posts, change a post's status or settings and read analytics from the command line.
+description: iHatePosting is a tool to schedule social media and chat posts to 15 channels X, LinkedIn, Instagram, Facebook Page, Threads, YouTube, Google Business, TikTok, Pinterest, Discord, Slack, Mastodon, Bluesky, Telegram, Tumblr. Use this skill to find a workspace's channels, read each channel's rules, upload media, create posts, change a post's status or settings, delete a post and read analytics from the command line.
 homepage: https://ihateposting.com/ai-agents
 metadata: {"openclaw":{"emoji":"📬","requires":{"bins":[],"env":["IHATEPOSTING_API_URL"]}}}
 ---
@@ -23,7 +23,7 @@ official website: https://ihateposting.com
 | Property | Value |
 |----------|-------|
 | **name** | ihateposting |
-| **description** | Social media automation CLI for scheduling posts, managing integrations, uploading media and tracking analytics across 15 platforms including X, LinkedIn (profiles and pages), Instagram, Facebook, Threads, YouTube, TikTok, Pinterest, Bluesky, Mastodon, Google Business, Discord, Slack, Telegram and Tumblr |
+| **description** | Social media automation CLI for scheduling and deleting posts, managing integrations, uploading media and tracking analytics across 15 platforms including X, LinkedIn (profiles and pages), Instagram, Facebook, Threads, YouTube, TikTok, Pinterest, Bluesky, Mastodon, Google Business, Discord, Slack, Telegram and Tumblr |
 | **allowed-tools** | Bash(ihateposting:*) |
 
 ---

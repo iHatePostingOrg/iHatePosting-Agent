@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- The skill's description (all three copies, the Claude plugin's too) now says it can delete a post (`posts:delete`), which its text already documented further down; the table's description line says "scheduling and deleting posts". No CLI change.
+
 ## [1.1.3] - 2026-12-23
 
 ### Added

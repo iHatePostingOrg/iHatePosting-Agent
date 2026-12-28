@@ -7,8 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.1.4] - 2026-12-28
+
 ### Changed
 
+- The skill (all three copies, the Claude plugin's too) explains `refreshNeeded` on each channel of `integrations:list`: `true` when the channel is disconnected; posts to it are accepted, but those that come due before the user reconnects it fail and are not retried; the same for a `disabled` channel. No CLI change.
 - The skill's description (all three copies, the Claude plugin's too) now says it can delete a post (`posts:delete`), which its text already documented further down; the table's description line says "scheduling and deleting posts". No CLI change.
 
 ## [1.1.3] - 2026-12-23

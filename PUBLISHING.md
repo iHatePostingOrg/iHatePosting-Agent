@@ -167,6 +167,16 @@ If something is wrong after step 4: a published version cannot be changed or pub
 - **Claude plugin directory:** press "Check for new commits" on the plugin's page once the commit is on the repository's `main`; a new version is a new review there.
 - **ClawHub:** the next version of the skill and of the bundle, made as for 1.0.5 and 0.1.7 (the Claude plugin's current skill text).
 
+## Publishing 1.1.4: the skill explains `refreshNeeded` (2026-12-28)
+
+**Status (2026-12-28): PREPARED, nothing published.** A skill-text change only, with no change to the program: the three skill copies explain the channel list's new `refreshNeeded`. The version is 1.1.4 in the package, the CHANGELOG and every manifest (the ChatGPT pack keeps its own version).
+
+**Order matters: the app deploy comes first.** The server in production today sends `needsReconnect` and not `refreshNeeded`, and refuses a post to a disconnected channel, which the new skill text says is accepted; publish only after the deploy that changes both. The owner's steps, the same as for 1.1.3 above:
+
+- **npm:** `ihateposting@1.1.4` with `npm publish --access public --tag next`, then `npm dist-tag add ihateposting@1.1.4 latest`; `dsh-ihateposting@1.1.4` from `plugins/dsh-ihateposting` with `npm publish --access public` (its version moves with the program's; its code did not change).
+- **Claude plugin directory:** with Auto-publish on, the portal picks up the commit on `main` by itself; a new version is a new review there.
+- **ClawHub:** the next version of the skill and of the bundle, made as for 1.1.3 (the Claude plugin's current skill text).
+
 ## Publishing with a Different Package Name
 
 If you want to publish as a different npm package name (e.g., "your-other-name"), for example because "ihateposting" were taken:

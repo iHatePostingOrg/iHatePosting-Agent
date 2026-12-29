@@ -130,6 +130,6 @@ describe("the sheet and the package", () => {
   it("points at the hosted server the plugin points at, and holds no key, person's address or other product's name", () => {
     assert.equal(sheet.server, JSON.parse(fs.readFileSync(path.join(FOLDER, "mcp.json"), "utf8")).mcpServers.ihateposting.url);
     assert.ok(!text.includes(OTHER_PRODUCT) && !text.includes("@") && !/pk_live_|sk-[A-Za-z0-9]{10,}|Bearer [A-Za-z0-9]{20,}/.test(text));
-    for (const address of text.match(/https?:\/\/[^\s"\\]+/g) ?? []) assert.ok(/^https:\/\/(app\.ihateposting\.com\/mcp\/oauth|raw\.githubusercontent\.com\/iHatePostingOrg\/iHatePosting-Agent\/)/.test(address), `an address the sheet should not hold: ${address}`);
+    for (const address of text.match(/https?:\/\/[^\s"\\]+/g) ?? []) assert.ok(/^https:\/\/((app\.)?ihateposting\.com\/mcp\/oauth|raw\.githubusercontent\.com\/iHatePostingOrg\/iHatePosting-Agent\/)/.test(address), `an address the sheet should not hold: ${address}`);
   });
 });

@@ -1,6 +1,6 @@
 {
   "_readme": "Not part of the ZIP and never uploaded by this repository (the ZIP holds plugin.json, mcp.json, skills/ and assets/ only). A sheet for the person submitting the plugin: one note per tool of the hosted server (the three hints it states and why), and the cases to run with the review account before a submission. plugin.json keeps exactly five positive and three negative cases because OpenAI's rule for a remote MCP plugin is exactly that; the first five cases here are those, word for word, and the others cover the rest of the tools.",
-  "server": "https://app.ihateposting.com/mcp/oauth",
+  "server": "https://ihateposting.com/mcp/oauth",
   "tools": {
     "integrationList": {
       "annotations": {

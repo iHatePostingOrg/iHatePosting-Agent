@@ -288,6 +288,8 @@ describe("who made it, and what it covers", () => {
     assert.deepEqual(json(".grok-plugin/plugin.json").author, { name: AUTHOR_NAME, email: AUTHOR_EMAIL, url: AUTHOR_URL });
     assert.deepEqual(json(".grok-plugin/marketplace.json").owner, { name: AUTHOR_NAME, email: AUTHOR_EMAIL });
     assert.deepEqual(json("plugins/dsh-ihateposting/package.json").author, { name: AUTHOR_NAME, email: AUTHOR_EMAIL, url: AUTHOR_URL });
+    // The ChatGPT plugin's manifest is the file uploaded to OpenAI's page as 1.0.3: its author is the person and the support address, its link the website (not the organisation page).
+    assert.deepEqual(json("plugins/chatgpt-ihateposting/plugin.json").author, { name: AUTHOR_NAME, email: AUTHOR_EMAIL, url: "https://ihateposting.com" });
     // npm's own string form: "Name <email> (url)".
     assert.equal(pkg.author, `${AUTHOR_NAME} <${AUTHOR_EMAIL}> (${AUTHOR_URL})`);
     assert.equal(json("gemini-extension.json").author, undefined, "the Gemini extension has no author field");
@@ -311,7 +313,7 @@ describe("who made it, and what it covers", () => {
 
   it("puts the author's name and address in no document, example, script or workflow", () => {
     const walk = (dir) => fs.readdirSync(path.join(ROOT, dir), { withFileTypes: true }).flatMap((e) => (e.name === "node_modules" || e.name === ".git" ? [] : e.isDirectory() ? walk(path.posix.join(dir, e.name)) : [path.posix.join(dir, e.name)]));
-    const manifests = new Set([CLAUDE_PLUGIN, ".claude-plugin/marketplace.json", ".cursor-plugin/plugin.json", ".cursor-plugin/marketplace.json", ".grok-plugin/plugin.json", ".grok-plugin/marketplace.json", "package.json", "plugins/dsh-ihateposting/package.json"]);
+    const manifests = new Set([CLAUDE_PLUGIN, ".claude-plugin/marketplace.json", ".cursor-plugin/plugin.json", ".cursor-plugin/marketplace.json", ".grok-plugin/plugin.json", ".grok-plugin/marketplace.json", "package.json", "plugins/dsh-ihateposting/package.json", "plugins/chatgpt-ihateposting/plugin.json"]);
     for (const file of walk(".")) {
       if (!/\.(md|sh|json|yml|mjs|cjs)$/.test(file) || manifests.has(file) || file === "package-lock.json" || file.startsWith("test/") || file.includes("/test/")) continue;
       const text = read(file);

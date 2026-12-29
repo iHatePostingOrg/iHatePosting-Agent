@@ -7,14 +7,14 @@ const SCRIPT = "scripts/chatgpt-plugin-zip.mjs";
 export const submissionFaults = [
   // The plugin's listing and review cases.
   ['the plugin\'s display name says "Plugin"', `${FOLDER}/plugin.json`, [['"displayName": "iHatePosting"', '"displayName": "iHatePosting Plugin"']]],
-  ["the plugin's subtitle is 32 characters", `${FOLDER}/plugin.json`, [['"shortDescription": "Schedule Social Media Posts"', '"shortDescription": "Schedule Social Media Posts in ChatGPT"']]],
+  ["the plugin's subtitle is 32 characters", `${FOLDER}/plugin.json`, [['"shortDescription": "Schedule social posts"', '"shortDescription": "Schedule social posts in ChatGPT"']]],
   ["a review case names a tool the server does not have", `${FOLDER}/plugin.json`, [['"tools_triggered": "uploadFromUrlTool, mediaStatusTool"', '"tools_triggered": "uploadFromUrlTool, mediaStatusTol"']]],
   ["the privacy address is plain http", `${FOLDER}/plugin.json`, [['"privacyPolicyURL": "https://ihateposting.com/privacy"', '"privacyPolicyURL": "http://ihateposting.com/privacy"']]],
   ["the plugin says it takes payments", `${FOLDER}/plugin.json`, [['"commerce": false', '"commerce": true']]],
   ["the draft case no longer says not to publish", `${FOLDER}/plugin.json`, [["Keep it a draft: do not schedule or publish it.", "Schedule it for me."]]],
   ["a demo link that does not exist is put in", `${FOLDER}/plugin.json`, [['"commerce": false,', '"commerce": false,\n        "demo_recording_url": "https://example.com/demo",']]],
   // The hosted server the plugin points at.
-  ["the plugin points at another server", `${FOLDER}/mcp.json`, [["https://app.ihateposting.com/mcp/oauth", "https://example.com/mcp"]]],
+  ["the plugin points at another server", `${FOLDER}/mcp.json`, [['"url": "https://ihateposting.com/mcp/oauth"', '"url": "https://example.com/mcp"']]],
   ["the plugin uses the old SSE transport", `${FOLDER}/mcp.json`, [['"type": "streamable-http"', '"type": "sse"']]],
   ["the plugin signs in with a registered client", `${FOLDER}/mcp.json`, [['"mode": "dcr"', '"mode": "provided"']]],
   ["the plugin's server sends a header", `${FOLDER}/mcp.json`, [['"type": "streamable-http",', '"type": "streamable-http",\n      "headers": { "Authorization": "Bearer abc" },']]],

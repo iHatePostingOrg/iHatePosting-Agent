@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- `plugins/chatgpt-ihateposting/` now holds the ChatGPT plugin as it is published (1.0.3) with the skill text of the next upload (1.0.4): the manifest, the sign-in addresses, the two pictures (`logo.png`, `composer-icon.png`) and the listing as OpenAI's page has them, and three skills that match the hosted server's tools again (an empty workspace shows the tool's own connect message only; a post's date and its pictures and videos can be changed after it is saved; posts are listed in pages of 50; when a plan or daily limit stops a later post, the posts already saved are not sent again). Nothing is uploaded by this repository; the folder's `README.md` and `PUBLISHING.md` say who does that.
+
 ## [1.1.4] - 2026-12-28
 
 ### Changed

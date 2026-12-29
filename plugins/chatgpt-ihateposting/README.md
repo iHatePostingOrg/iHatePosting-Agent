@@ -5,9 +5,9 @@ This folder is the package that is uploaded to OpenAI's plugin directory (https:
 | File | What it is |
 | --- | --- |
 | `plugin.json` | The listing (name, descriptions, URLs, icons), the five positive and three negative review cases, and the release notes, in the portable Agent Plugins format. |
-| `mcp.json` | The one hosted server, `https://app.ihateposting.com/mcp/oauth`, signed into with OAuth (dynamic client registration). |
+| `mcp.json` | The one hosted server, `https://ihateposting.com/mcp/oauth` (the company's own address, as submitted), signed into with OAuth (dynamic client registration) at the app's `/api/oauth/register`, `/oauth/authorize` and `/api/oauth/token`. |
 | `skills/` | Four skills that tell the model how to use the server's tools: `get-started`, `schedule-posts`, `manage-scheduled-posts`, `create-post-media`. |
-| `assets/` | `logo.png` and `icon.png`: the repository's logo, square, 198 by 198 pixels. |
+| `assets/` | `logo.png` (1024 by 1024 pixels) and `composer-icon.png` (512 by 512): the two pictures of the listing, as uploaded with 1.0.3. |
 | `review-sheet.json` | Not in the ZIP. For whoever submits: one note per tool of the hosted server (the three hints it states, each with its reason) and fourteen positive and three negative cases to run with the review account before a submission. The first five positive cases and the three negative ones are the ones in `plugin.json`, word for word; `plugin.json` itself keeps exactly five and three, which is what OpenAI asks of a remote MCP plugin. |
 
 This README is not in the ZIP. To check the folder and build the ZIP (it uploads nothing):

@@ -13,6 +13,10 @@ import { ROOT, tempDir } from "./helpers.mjs";
 const SCRIPT = path.join(ROOT, "scripts", "chatgpt-plugin-zip.mjs");
 const OTHER_PRODUCT = ["Post", "iz"].join(""); // the public repository never names the other product; spelled in two pieces so this file does not either
 const HOSTED = "https://app.ihateposting.com/mcp/oauth";
+// The ChatGPT plugin was submitted with the company's own address (the owner's rule: the two listings already submitted keep `https://ihateposting.com/mcp/oauth`); OpenAI's pages say the origin cannot change between versions.
+const CHATGPT_LISTING = "https://ihateposting.com/mcp/oauth";
+// The four helper tools only the ChatGPT sign-in is given (OpenAI refused the dispatcher tools): the plugin's skills name them, the shared list of 20 does not.
+const CHATGPT_ONLY_TOOLS = ["slackChannelsTool", "discordChannelsTool", "pinterestBoardsTool", "linkedinMentionTool"];
 const read = (file) => fs.readFileSync(path.join(ROOT, file), "utf8");
 const json = (file) => JSON.parse(read(file));
 const walkFiles = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walkFiles(path.join(dir, e.name)) : [path.join(dir, e.name)]));
@@ -53,12 +57,14 @@ describe("the ChatGPT and Codex plugin folder", () => {
     assert.deepEqual(validatePlugin(DEFAULT_SOURCE), []);
   });
 
-  it("is a new plugin of its own: portable manifest, name `ihateposting`, version 1.0.0, MIT, no hooks and no app files", () => {
+  it("is a plugin of its own: portable manifest, name `ihateposting`, version 1.0.4 (the one uploaded as 1.0.4), the licence and author the portal listing has, no hooks and no app files", () => {
     assert.equal(plugin.$schema, "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json");
     assert.equal(plugin.name, "ihateposting");
-    assert.equal(plugin.version, "1.0.0");
-    assert.equal(plugin.license, "MIT");
-    assert.equal(plugin.repository, "https://github.com/iHatePostingOrg/iHatePosting-Agent");
+    assert.equal(plugin.version, "1.0.4");
+    assert.equal(plugin.license, "UNLICENSED"); // as the listing on OpenAI's page has it (the repository's own licence is MIT)
+    assert.equal(plugin.repository, undefined); // the uploaded manifest has no repository link
+    assert.deepEqual(plugin.author, { name: "Parag Hasmukhbhai Gajera", email: "support@ihateposting.com", url: "https://ihateposting.com" });
+    assert.equal(openai(plugin).interface.developerName, "Parag Hasmukhbhai Gajera");
     assert.equal(openai(plugin).hooks, undefined);
     assert.equal(openai(plugin).apps, undefined);
     assert.ok(!fs.existsSync(path.join(DEFAULT_SOURCE, ".app.json")) && !fs.existsSync(path.join(DEFAULT_SOURCE, "hooks")));
@@ -84,20 +90,30 @@ describe("the ChatGPT and Codex plugin folder", () => {
     assert.match(draft.expected_behavior, /type "draft"/);
   });
 
-  it("points at the same hosted address as the root mcp.json, the Registry draft and the README, and signs in with OAuth and dynamic registration", () => {
+  it("points at the company's own listing address (the root mcp.json, the Registry draft and the README keep the app's), and signs in with OAuth and dynamic registration", () => {
     const mcp = json("plugins/chatgpt-ihateposting/mcp.json");
     const servers = Object.entries(mcp.mcpServers);
     assert.equal(servers.length, 1);
     const [name, server] = servers[0];
     assert.equal(name, "ihateposting");
     assert.equal(server.type, "streamable-http");
-    assert.equal(server.url, HOSTED);
-    assert.equal(json("mcp.json").ihateposting.url, server.url);
-    assert.equal(json("server.json").remotes[0].url, server.url);
-    assert.ok(read("README.md").includes(server.url));
-    assert.deepEqual(server.extensions["com.openai"].auth, { type: "oauth", client: { mode: "dcr" } });
+    assert.equal(server.url, CHATGPT_LISTING);
+    assert.equal(json("mcp.json").ihateposting.url, HOSTED);
+    assert.equal(json("server.json").remotes[0].url, HOSTED);
+    assert.ok(read("README.md").includes(HOSTED));
+    assert.ok(read("plugins/chatgpt-ihateposting/README.md").includes(server.url), "the plugin's own README names its address");
+    assert.deepEqual(server.extensions["com.openai"].auth, {
+      type: "oauth",
+      client: { mode: "dcr" },
+      registrationUrl: "https://app.ihateposting.com/api/oauth/register",
+      authorizationUrl: "https://app.ihateposting.com/oauth/authorize",
+      tokenUrl: "https://app.ihateposting.com/api/oauth/token",
+      baseScopes: ["mcp:read", "mcp:write"],
+      oidcEnabled: false,
+    });
     assert.equal(server.headers, undefined, "a public submission rejects server headers");
-    assert.ok(!/secret|token|apikey|password/i.test(JSON.stringify(mcp)), "mcp.json holds a secret");
+    // `tokenUrl` and its address (the app's OAuth token endpoint) are addresses, not tokens: both are taken out before the scan for secrets.
+    assert.ok(!/secret|token|apikey|password/i.test(JSON.stringify(mcp).replaceAll("https://app.ihateposting.com/api/oauth/token", "").replaceAll('"tokenUrl"', '""')), "mcp.json holds a secret");
   });
 
   it("has four skills named like their folders, whose tool names all exist, that never tell the model to use the command line or name another product", () => {
@@ -110,10 +126,11 @@ describe("the ChatGPT and Codex plugin folder", () => {
       // The command line is called `ihateposting` like the plugin, so it is found by how it is run: one of its commands, or the line that installs it.
       const RUNS_THE_COMMAND_LINE = /\bihateposting (?:auth:|posts:|integrations:|analytics:|media:|upload\b)|npm (?:install|i)(?: -g)? ihateposting(?![-\w])/;
       assert.ok(!RUNS_THE_COMMAND_LINE.test(text) && !text.includes(OTHER_PRODUCT) && !/\bBash\b/.test(text), `${folder} names the command line or another product`);
-      for (const [, word] of text.matchAll(/`([A-Za-z]+)`/g)) if (/Tool$/.test(word) || ["integrationList", "groupList", "integrationSchema"].includes(word)) assert.ok(KNOWN_TOOLS.includes(word), `${folder} names the tool ${word}, which the server does not have`);
+      for (const [, word] of text.matchAll(/`([A-Za-z]+)`/g)) if (/Tool$/.test(word) || ["integrationList", "groupList", "integrationSchema"].includes(word)) assert.ok(KNOWN_TOOLS.includes(word) || CHATGPT_ONLY_TOOLS.includes(word), `${folder} names the tool ${word}, which the server does not have`);
     }
     const all = folders.map((f) => fs.readFileSync(path.join(DEFAULT_SOURCE, "skills", f, "SKILL.md"), "utf8")).join("\n");
-    for (const tool of ["integrationList", "integrationSchema", "integrationSchedulePostTool", "postsListTool", "postSettingsTool", "deletePostTool", "uploadFromUrlTool", "mediaListTool", "mediaStatusTool", "uploadWidgetTool", "uploadWidgetStatusTool", "triggerTool", "groupList"]) assert.ok(all.includes(tool), `no skill uses ${tool}`);
+    for (const tool of ["integrationList", "integrationSchema", "integrationSchedulePostTool", "postsListTool", "postSettingsTool", "deletePostTool", "uploadFromUrlTool", "mediaListTool", "mediaStatusTool", "uploadWidgetTool", "uploadWidgetStatusTool", "groupList", "integrationConnectTool", "postDateTool", "postAttachmentsTool", ...CHATGPT_ONLY_TOOLS]) assert.ok(all.includes(tool), `no skill uses ${tool}`);
+    assert.ok(!all.includes("triggerTool"), "the ChatGPT sign-in is not given triggerTool (OpenAI refused it), so no skill may send the model to it");
   });
 
   it("makes the person confirm before a delete and a draft of anything not clearly meant to go out", () => {
@@ -125,19 +142,19 @@ describe("the ChatGPT and Codex plugin folder", () => {
     assert.match(schedule, /Only when the person clearly asked for it/);
   });
 
-  it("uses two copies of the repository's own logo: square, in the size range the portal accepts", () => {
-    for (const file of ["logo.png", "icon.png"]) {
+  it("has the two pictures the listing uses (the logo and the composer icon): square, in the size range the portal accepts", () => {
+    for (const file of ["logo.png", "composer-icon.png"]) {
       const bytes = fs.readFileSync(path.join(DEFAULT_SOURCE, "assets", file));
-      assert.ok(bytes.equals(fs.readFileSync(path.join(ROOT, "assets", "logo.png"))), `${file} is not the repository's logo`);
+      assert.equal(bytes.subarray(1, 4).toString("latin1"), "PNG", `${file} is not a PNG`);
       assert.equal(bytes.readUInt32BE(16), bytes.readUInt32BE(20));
       assert.ok(bytes.readUInt32BE(16) >= 48 && bytes.readUInt32BE(16) <= 4096);
     }
   });
 
-  it("holds no key, personal detail or other product's name in any of its files", () => {
+  it("holds no key, personal address or other product's name in any of its files (the company's own support address, in the author and in no other place, is the one address it has)", () => {
     for (const file of walkFiles(DEFAULT_SOURCE)) {
       if (/\.png$/.test(file)) continue;
-      const text = fs.readFileSync(file, "utf8");
+      const text = fs.readFileSync(file, "utf8").replaceAll("support@ihateposting.com", "");
       assert.ok(!text.includes(OTHER_PRODUCT) && !text.includes("@ihateposting.com") && !/pk_live_|sk-[A-Za-z0-9]{10,}|Bearer [A-Za-z0-9]{20,}/.test(text), file);
     }
   });
@@ -161,7 +178,7 @@ const expandWithWindowsPowerShell = (zipFile, dest) => {
 describe("the ZIP script", () => {
   it("collects exactly plugin.json, mcp.json, the skills and the assets; the folder's README stays out", () => {
     const names = collect(DEFAULT_SOURCE).map((e) => e.name);
-    assert.deepEqual(names, ["assets/icon.png", "assets/logo.png", "mcp.json", "plugin.json", "skills/create-post-media/SKILL.md", "skills/get-started/SKILL.md", "skills/manage-scheduled-posts/SKILL.md", "skills/schedule-posts/SKILL.md"]);
+    assert.deepEqual(names, ["assets/composer-icon.png", "assets/logo.png", "mcp.json", "plugin.json", "skills/create-post-media/SKILL.md", "skills/get-started/SKILL.md", "skills/manage-scheduled-posts/SKILL.md", "skills/schedule-posts/SKILL.md"]);
     assert.ok(fs.existsSync(path.join(DEFAULT_SOURCE, "README.md")) && !names.includes("README.md"));
   });
 

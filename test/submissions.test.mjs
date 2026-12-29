@@ -102,18 +102,30 @@ describe("the ChatGPT and Codex plugin folder", () => {
     assert.equal(json("server.json").remotes[0].url, HOSTED);
     assert.ok(read("README.md").includes(HOSTED));
     assert.ok(read("plugins/chatgpt-ihateposting/README.md").includes(server.url), "the plugin's own README names its address");
+    // The sign-in settings are exactly the ones OpenAI's dashboard lists as "Currently live" for the plugin (MCP tab, "New configuration detected", read on 30 Dec 2026): the saved connection is the company's own address.
+    // A ZIP that declares anything else makes the dashboard offer "Stage Update", and publishing that makes every connected person sign in again.
     assert.deepEqual(server.extensions["com.openai"].auth, {
       type: "oauth",
       client: { mode: "dcr" },
-      registrationUrl: "https://app.ihateposting.com/api/oauth/register",
-      authorizationUrl: "https://app.ihateposting.com/oauth/authorize",
-      tokenUrl: "https://app.ihateposting.com/api/oauth/token",
-      baseScopes: ["mcp:read", "mcp:write"],
-      oidcEnabled: false,
+      authorizationUrl: "https://ihateposting.com/oauth/authorize",
+      tokenUrl: "https://ihateposting.com/oauth/token",
+      registrationUrl: "https://ihateposting.com/oauth/register",
+      revocationUrl: "https://ihateposting.com/oauth/revoke",
+      authorizationServerBase: "https://ihateposting.com/oauth",
+      resource: "https://ihateposting.com/mcp/oauth",
+      baseScopes: [],
+      defaultScopes: ["mcp"],
+      scopesSupported: ["mcp:read", "mcp:write"],
+      tokenEndpointAuthMethodsSupported: ["none"],
+      authorizationResponseIssParameterSupported: true,
+      oidcEnabled: true,
+      oidcScopesSupported: ["email", "mcp", "offline_access", "openid"],
+      oidcConfigurationUrl: "https://ihateposting.com/oauth/.well-known/openid-configuration",
+      oidcUserinfoEndpoint: "https://ihateposting.com/oauth/userinfo",
     });
     assert.equal(server.headers, undefined, "a public submission rejects server headers");
-    // `tokenUrl` and its address (the app's OAuth token endpoint) are addresses, not tokens: both are taken out before the scan for secrets.
-    assert.ok(!/secret|token|apikey|password/i.test(JSON.stringify(mcp).replaceAll("https://app.ihateposting.com/api/oauth/token", "").replaceAll('"tokenUrl"', '""')), "mcp.json holds a secret");
+    // `tokenUrl`, its address and `tokenEndpointAuthMethodsSupported` (the OAuth token endpoint's name and its sign-in method, "none") are settings, not tokens: they are taken out before the scan for secrets.
+    assert.ok(!/secret|token|apikey|password/i.test(JSON.stringify(mcp).replaceAll("https://ihateposting.com/oauth/token", "").replaceAll('"tokenUrl"', '""').replaceAll('"tokenEndpointAuthMethodsSupported"', '""')), "mcp.json holds a secret");
   });
 
   it("has four skills named like their folders, whose tool names all exist, that never tell the model to use the command line or name another product", () => {

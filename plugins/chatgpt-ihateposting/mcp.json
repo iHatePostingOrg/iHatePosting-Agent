@@ -11,14 +11,33 @@
             "client": {
               "mode": "dcr"
             },
-            "registrationUrl": "https://app.ihateposting.com/api/oauth/register",
-            "authorizationUrl": "https://app.ihateposting.com/oauth/authorize",
-            "tokenUrl": "https://app.ihateposting.com/api/oauth/token",
-            "baseScopes": [
+            "authorizationUrl": "https://ihateposting.com/oauth/authorize",
+            "tokenUrl": "https://ihateposting.com/oauth/token",
+            "registrationUrl": "https://ihateposting.com/oauth/register",
+            "revocationUrl": "https://ihateposting.com/oauth/revoke",
+            "authorizationServerBase": "https://ihateposting.com/oauth",
+            "resource": "https://ihateposting.com/mcp/oauth",
+            "baseScopes": [],
+            "defaultScopes": [
+              "mcp"
+            ],
+            "scopesSupported": [
               "mcp:read",
               "mcp:write"
             ],
-            "oidcEnabled": false
+            "tokenEndpointAuthMethodsSupported": [
+              "none"
+            ],
+            "authorizationResponseIssParameterSupported": true,
+            "oidcEnabled": true,
+            "oidcScopesSupported": [
+              "email",
+              "mcp",
+              "offline_access",
+              "openid"
+            ],
+            "oidcConfigurationUrl": "https://ihateposting.com/oauth/.well-known/openid-configuration",
+            "oidcUserinfoEndpoint": "https://ihateposting.com/oauth/userinfo"
           }
         }
       }

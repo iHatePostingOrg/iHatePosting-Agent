@@ -17,6 +17,11 @@ export const submissionFaults = [
   ["the plugin points at another server", `${FOLDER}/mcp.json`, [['"url": "https://ihateposting.com/mcp/oauth"', '"url": "https://example.com/mcp"']]],
   ["the plugin uses the old SSE transport", `${FOLDER}/mcp.json`, [['"type": "streamable-http"', '"type": "sse"']]],
   ["the plugin signs in with a registered client", `${FOLDER}/mcp.json`, [['"mode": "dcr"', '"mode": "provided"']]],
+  // The sign-in settings are the ones OpenAI lists as "Currently live"; a ZIP that differs makes the dashboard offer "Stage Update".
+  ["the plugin's sign-in asks for base scopes the live connection has none of", `${FOLDER}/mcp.json`, [['"baseScopes": []', '"baseScopes": ["mcp:read", "mcp:write"]']]],
+  ["the plugin's sign-in turns OpenID Connect off", `${FOLDER}/mcp.json`, [['"oidcEnabled": true', '"oidcEnabled": false']]],
+  ["the plugin's sign-in moves to the app's address", `${FOLDER}/mcp.json`, [['"authorizationUrl": "https://ihateposting.com/oauth/authorize"', '"authorizationUrl": "https://app.ihateposting.com/oauth/authorize"']]],
+  ["the plugin's sign-in loses its resource", `${FOLDER}/mcp.json`, [['"resource": "https://ihateposting.com/mcp/oauth",', '']]],
   ["the plugin's server sends a header", `${FOLDER}/mcp.json`, [['"type": "streamable-http",', '"type": "streamable-http",\n      "headers": { "Authorization": "Bearer abc" },']]],
   // The skills.
   ["a skill is not named like its folder", `${FOLDER}/skills/get-started/SKILL.md`, [["name: get-started", "name: getstarted"]]],
